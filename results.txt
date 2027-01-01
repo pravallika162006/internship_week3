@@ -1,0 +1,52 @@
+WEEK 3 — SUPERVISED PREDICTION COMPARISON
+================================================
+
+1. CLASSIFICATION — BUILT-IN WINE DATASET
+Features: 13 numeric chemical measurements
+Target: wine class category (3 classes: [np.str_('class_0'), np.str_('class_1'), np.str_('class_2')])
+Development rows: 142; held-out test rows: 36
+Validation: 5-fold stratified CV on development rows; scaling is inside each pipeline.
+Logistic Regression: fold accuracies=[0.931, 1.0, 1.0, 1.0, 0.9643], mean=0.9791, std=0.0277
+KNN (k=5): fold accuracies=[0.8966, 1.0, 0.9643, 0.9286, 0.9643], mean=0.9507, std=0.0353
+SVM (RBF): fold accuracies=[0.9655, 0.9655, 1.0, 1.0, 1.0], mean=0.9862, std=0.0169
+Selected classifier by mean CV accuracy: SVM (RBF)
+Held-out accuracy: 0.9722
+Held-out classification report:
+              precision    recall  f1-score   support
+
+     class_0       1.00      1.00      1.00        12
+     class_1       0.93      1.00      0.97        14
+     class_2       1.00      0.90      0.95        10
+
+    accuracy                           0.97        36
+   macro avg       0.98      0.97      0.97        36
+weighted avg       0.97      0.97      0.97        36
+
+Held-out confusion matrix (rows=true, columns=predicted):
+[[12, 0, 0], [0, 14, 0], [0, 1, 9]]
+Prediction shape: (36,); allowed predicted classes: [0, 1, 2]
+
+2. REGRESSION — SYNTHETIC DELIVERY-TIME DATA
+Features: distance (km), traffic index (0–10), and number of order items
+Target: delivery time in minutes (continuous numeric value)
+Development rows: 96; held-out test rows: 24
+Validation: 5-fold CV on development rows; score is negative RMSE (higher is better).
+Dummy mean baseline: fold RMSE=[17.275, 15.8388, 19.2691, 16.843, 17.8845], mean RMSE=17.4221, std=1.1392
+Linear Regression: fold RMSE=[2.7228, 2.1855, 2.1869, 3.1078, 2.5208], mean RMSE=2.5447, std=0.3483
+Polynomial Regression (degree=2): fold RMSE=[2.7131, 2.1142, 2.288, 3.256, 2.6981], mean RMSE=2.6139, std=0.3962
+Polynomial Regression (degree=3): fold RMSE=[3.1242, 2.1768, 2.6215, 3.6325, 2.6926], mean RMSE=2.8495, std=0.4935
+Selected regressor by lowest mean CV RMSE: Linear Regression
+Held-out MAE: 2.0072 minutes
+Held-out RMSE: 2.4493 minutes
+Held-out R²: 0.9817
+Prediction shape: (24,); expected shape: (24,)
+First five actual/predicted minutes: [(np.float64(76.07), np.float64(77.78)), (np.float64(44.76), np.float64(48.16)), (np.float64(29.02), np.float64(26.1)), (np.float64(65.84), np.float64(64.8)), (np.float64(55.03), np.float64(53.35))]
+
+3. OBSERVATIONS AND LIMITATIONS
+- The selected wine classifier was SVM (RBF); its held-out accuracy is reported above.
+- The selected delivery-time regressor was Linear Regression; held-out errors are reported above.
+- Classification predicts a discrete wine class, while regression estimates a continuous delivery time in minutes.
+- Synthetic delivery times follow a deliberately simple formula with random noise; this is not evidence of real courier performance.
+- The wine dataset is small and clean compared with many real classification datasets; results may change with different splits.
+- Validation scores guide model choice; the held-out test set is used only after selection.
+

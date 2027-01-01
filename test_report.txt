@@ -1,0 +1,14 @@
+TEST REPORT — actual execution
+==============================
+TC-01 | Wine split | Expected: non-empty development and test partitions with 13 features | Actual: development=(142, 13), held-out=(36, 13) | Result: PASS
+TC-02 | Classifier predictions | Expected: one allowed wine class per held-out row | Actual: shape=(36,), unique classes=[0, 1, 2], held-out rows=36 | Result: PASS
+TC-03 | Regression split | Expected: identical held-out row count for actual and predicted values | Actual: X_test=(24, 3), y_test=(24,), predictions=(24,) | Result: PASS
+TC-04 | Single-row boundary | Expected: one numeric prediction with shape (1,) | Actual: shape=(1,), value=77.7818 | Result: PASS
+TC-05 | Empty regression input | Expected: estimator rejects zero rows with a clear validation error | Actual: rejected with ValueError: Found array with 0 sample(s) (shape=(0, 3)) while a minimum of 1 is required by LinearRegression. | Result: PASS
+TC-06 | Controlled k variation | Expected: KNN k=5 CV scores are computed only on development data and are finite | Actual: scores=[0.8966, 1.0, 0.9643, 0.9286, 0.9643] | Result: PASS
+TC-07 | Polynomial degree comparison | Expected: degree 2 and degree 3 are compared on the same CV folds | Actual: degree-2 mean RMSE=2.6139; degree-3 mean RMSE=2.8495 | Result: PASS
+
+Notes:
+- All model selection uses development data only; held-out partitions are evaluated after selection.
+- Classification and regression use separate tasks and datasets; their metrics are not directly comparable.
+- The first held-out predictions are preserved in outputs/held_out_predictions.csv.
